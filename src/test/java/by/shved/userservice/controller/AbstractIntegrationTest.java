@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -27,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public abstract class AbstractIntegrationTest {
     protected static final String USERS_URL = "/api/v1/users";
     protected static final String PAYMENT_CARDS_URL = "/api/v1/payment-cards";
+    private static final AtomicLong SEQUENCE = new AtomicLong(1000);
 
     @Autowired
     protected MockMvc mockMvc;
@@ -90,13 +92,11 @@ public abstract class AbstractIntegrationTest {
     }
 
     protected String uniqueEmail() {
-        return "user-" + UUID.randomUUID() + "@example.com";
+        return "user-" + SEQUENCE.incrementAndGet() + "@example.com";
     }
 
     protected String uniqueCardNumber() {
-        return "4" + UUID.randomUUID().toString()
-                .replace("-", "")
-                .substring(0, 15);
+        return String.format("4%015d", SEQUENCE.incrementAndGet());
     }
 
     protected String userRequest(String name, String surname, String email) {

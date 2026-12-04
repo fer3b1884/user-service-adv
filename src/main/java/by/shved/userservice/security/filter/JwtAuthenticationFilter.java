@@ -71,7 +71,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             Claims claims = jwtParser
                     .parseSignedClaims(token)
                     .getPayload();
-
             String subject = claims.getSubject();
             String role = claims.get("role", String.class);
             String tokenType = claims.get("tokenType", String.class);
