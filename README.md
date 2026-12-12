@@ -9,7 +9,12 @@ Microservice for managing user profiles, active status, and payment cards.
    cp .env.example .env
    ```
 
-2. Build and start the service with PostgreSQL and Redis:
+2. Generate a 256-bit Base64 JWT secret and set the same value in `JWT_SECRET` and `DOCKER_JWT_SECRET` across all services (API Gateway, User Service, Authentication Service etc.):
+   ```bash
+   openssl rand -base64 32
+   ```
+
+3. Build and start the service with PostgreSQL and Redis:
    ```bash
    docker compose up --build -d
    ```
